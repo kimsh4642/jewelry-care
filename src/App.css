@@ -1,0 +1,548 @@
+/* ---------- 색상 (블랙 & 골드) ---------- */
+:root {
+  --bg: #0e0e10;
+  --card: #1a1a1d;
+  --card-2: #232327;
+  --line: #2e2e33;
+  --text: #f3efe8;
+  --muted: #a3a0aa;
+  --gold: #d4b373;
+  --gold-dark: #0e0e10;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+.app {
+  max-width: 560px;
+  margin: 0 auto;
+  padding-bottom: 96px;
+}
+
+/* ---------- 상단 ---------- */
+.hero {
+  background: radial-gradient(circle at 50% 0%, #2b2820 0%, #121214 70%);
+  border-bottom: 1px solid var(--line);
+  text-align: center;
+  padding: 36px 20px 30px;
+  border-radius: 0 0 24px 24px;
+}
+.hero h1 {
+  margin: 10px 0 6px;
+  font-size: 30px;
+  letter-spacing: 2px;
+  color: var(--text);
+}
+.hero p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+.hero .eyebrow {
+  display: inline-block;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  border-radius: 999px;
+  padding: 3px 12px;
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
+main {
+  padding: 16px;
+}
+
+/* ---------- 카드 ---------- */
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 20px;
+  margin-bottom: 16px;
+}
+.card h2 {
+  margin: 0 0 14px;
+  font-size: 18px;
+}
+.title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.title-row h2,
+.title-row h3 {
+  margin: 0;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 13px;
+}
+.center {
+  text-align: center;
+}
+.source {
+  margin: 14px 0 0;
+  color: #807d87;
+  font-size: 12px;
+}
+
+/* ---------- 버튼 ---------- */
+button {
+  border: 1px solid #3a3a40;
+  background: var(--card-2);
+  border-radius: 10px;
+  padding: 10px 16px;
+  cursor: pointer;
+}
+button.primary {
+  background: var(--gold);
+  color: var(--gold-dark);
+  border-color: var(--gold);
+  font-weight: 700;
+}
+button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+button.small {
+  padding: 6px 12px;
+  font-size: 13px;
+}
+button.danger {
+  color: #f28b82;
+}
+.buttons {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+/* ---------- 안내 문구 ---------- */
+.notice {
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin: 12px 0 0;
+  font-size: 14px;
+}
+.notice.ok {
+  background: #16281d;
+  color: #8fdca8;
+}
+.notice.warn {
+  background: #2c2312;
+  color: #f0b95a;
+}
+.notice.error {
+  background: #2d1716;
+  color: #f28b82;
+}
+.notice.error button {
+  margin-top: 8px;
+}
+.notice p {
+  margin: 0;
+}
+
+.empty {
+  text-align: center;
+  padding: 24px 0;
+}
+.empty p {
+  color: var(--muted);
+}
+
+/* ---------- 홈 ---------- */
+.clean-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.clean-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.clean-list li:last-child {
+  border-bottom: none;
+}
+.clean-list li div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.region {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+.region select {
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid #3a3a40;
+  background: var(--card-2);
+}
+.weather-row {
+  display: flex;
+  gap: 12px;
+  margin-top: 14px;
+}
+.weather-row div {
+  flex: 1;
+  background: var(--card-2);
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.big {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+/* ---------- 내 주얼리 ---------- */
+.list-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.list-head select {
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid #3a3a40;
+  background: var(--card);
+}
+.slots {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 13px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 12px;
+}
+.jewel-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 16px;
+}
+.jewel-card h3 {
+  margin: 10px 0 6px;
+  font-size: 16px;
+}
+.jewel-top {
+  display: flex;
+  gap: 6px;
+}
+.tag {
+  background: var(--gold);
+  color: var(--gold-dark);
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.tag.light {
+  background: var(--card-2);
+  color: var(--gold);
+  font-weight: 400;
+}
+.due {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0 0 12px;
+}
+.due.warn {
+  color: #f28b82;
+  font-weight: 600;
+}
+
+/* ---------- 폼 ---------- */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.form input,
+.form select {
+  padding: 10px 12px;
+  border: 1px solid #3a3a40;
+  border-radius: 10px;
+  font-weight: 400;
+  background: #121214;
+}
+
+/* ---------- 위시리스트 ---------- */
+.wish-total {
+  color: var(--gold);
+  font-weight: 700;
+  margin: 10px 0 0;
+}
+.wish-form {
+  margin-top: 16px;
+}
+.wish-preview {
+  width: 100%;
+  max-height: 220px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+.wish-card img,
+.wish-card .no-photo {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 10px;
+}
+.wish-card .no-photo {
+  background: var(--card-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36px;
+}
+
+/* ---------- 케어 가이드 ---------- */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.chip {
+  border-radius: 999px;
+  padding: 6px 14px;
+}
+.chip.active {
+  background: var(--gold);
+  color: var(--gold-dark);
+  border-color: var(--gold);
+  font-weight: 700;
+}
+.guide-item {
+  background: var(--card-2);
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-top: 10px;
+}
+.guide-item h3 {
+  margin: 0 0 6px;
+  font-size: 15px;
+}
+.guide-item p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.ad {
+  border-style: dashed;
+  border-color: #5a5040;
+}
+.ad h3 {
+  margin: 8px 0 6px;
+  font-size: 16px;
+}
+.ad p {
+  margin: 0;
+}
+.ad-label {
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: var(--gold);
+}
+
+/* ---------- 탄생석 ---------- */
+.stone {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+.stone h3 {
+  margin: 0;
+  font-size: 20px;
+}
+.level {
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.level.easy {
+  background: #16281d;
+  color: #8fdca8;
+}
+.level.normal {
+  background: #2c2312;
+  color: #f0b95a;
+}
+.level.hard {
+  background: #2d1716;
+  color: #f28b82;
+}
+.wiki {
+  background: var(--card-2);
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 12px 0 0;
+}
+
+/* ---------- 공휴일 ---------- */
+.holiday {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.holiday div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.holiday strong {
+  font-size: 18px;
+}
+.dday {
+  background: var(--gold);
+  color: var(--gold-dark);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-weight: 700;
+}
+
+/* ---------- 환율 계산기 ---------- */
+.exchange {
+  display: flex;
+  gap: 8px;
+  margin: 12px 0;
+}
+.exchange select,
+.exchange input {
+  padding: 10px 12px;
+  border: 1px solid #3a3a40;
+  border-radius: 10px;
+  background: #121214;
+}
+.exchange input {
+  flex: 1;
+  min-width: 0;
+}
+.won {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--gold);
+  margin: 8px 0 0;
+}
+
+/* ---------- 멤버십 ---------- */
+.plan-now {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.plan-now strong {
+  font-size: 20px;
+  color: var(--gold);
+}
+.meter {
+  height: 10px;
+  background: var(--card-2);
+  border-radius: 999px;
+  margin: 14px 0 8px;
+  overflow: hidden;
+}
+.meter-fill {
+  height: 100%;
+  background: var(--gold);
+  border-radius: 999px;
+}
+.plan h3 {
+  font-size: 17px;
+}
+.plan .price {
+  color: var(--gold);
+  font-weight: 700;
+}
+.plan ul {
+  margin: 12px 0 16px;
+  padding-left: 20px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+.plan button {
+  width: 100%;
+}
+.plan.active {
+  border-color: var(--gold);
+}
+
+/* ---------- 하단 탭 ---------- */
+.tabbar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  background: #121214;
+  border-top: 1px solid var(--line);
+}
+.tabbar button {
+  flex: 1;
+  max-width: 112px;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-size: 11px;
+  color: var(--muted);
+  padding: 10px 0 14px;
+}
+.tabbar button span {
+  font-size: 20px;
+}
+.tabbar button.active {
+  color: var(--gold);
+  font-weight: 700;
+}
