@@ -7,6 +7,8 @@ export type Jewelry = {
   material: string // 은, 진주, 금, 도금, 스테인리스, 기타
   purchaseDate: string // YYYY-MM-DD (선택)
   lastCleaned: string // YYYY-MM-DD
+  photo?: string // 압축한 사진 (data URL, 선택)
+  pdfName?: string // 첨부한 감정서·보증서 PDF 이름 (파일은 IndexedDB에 저장)
 }
 
 export const TYPES = ['반지', '귀걸이', '목걸이', '팔찌', '기타']
@@ -126,5 +128,47 @@ export const PLANS: { id: PlanId; name: string; price: string; slots: number; pe
     price: '연 12,000원',
     slots: 30,
     perks: ['월간과 같은 혜택', '2개월분 할인 (월 1,000원꼴)', '광고 없이 보기'],
+  },
+]
+
+// ---------- 리뷰 ----------
+export type Review = {
+  id: string
+  name: string
+  role: string // 예: 주얼리 업계 종사
+  tag: string // 예: 사용 의향 높음
+  text: string
+  date: string
+  seed?: boolean // 가족 인터뷰로 미리 넣어 둔 리뷰
+}
+
+// 배포 후 가족 3명에게 직접 써 보게 하고 들은 의견
+export const SEED_REVIEWS: Review[] = [
+  {
+    id: 'seed-mom',
+    name: '엄마',
+    role: '주얼리 업계 종사',
+    tag: '사용 의향 높음',
+    text: '쥬얼리 업계에서 일하고 있어서 엄청 자주 사용할 것 같아요.',
+    date: '2026-12-13',
+    seed: true,
+  },
+  {
+    id: 'seed-dad',
+    name: '아빠',
+    role: '골드바 · 자산 관리 관점',
+    tag: '구독 의향 있음',
+    text: '골드바 관리나 자산 관리 차원에서 쓸 것 같아요. 월 1,200원은 요즘 물가에 굉장히 싼 편이라 써 볼 만해요.',
+    date: '2026-12-13',
+    seed: true,
+  },
+  {
+    id: 'seed-brother',
+    name: '오빠',
+    role: '비구독 사용자',
+    tag: '지인 추천 의향',
+    text: '구독까지는 안 할 것 같지만, 쥬얼리를 많이 가진 친구에게 소개해 줄 것 같아요.',
+    date: '2026-12-13',
+    seed: true,
   },
 ]

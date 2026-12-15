@@ -67,7 +67,7 @@ export default function Wishlist() {
   const total = list.reduce((sum, w) => sum + (Number(w.price) || 0), 0)
 
   return (
-    <>
+    <div className="page-stack">
       <section className="card">
         <div className="title-row">
           <h2>🤍 위시리스트</h2>
@@ -148,6 +148,6 @@ export default function Wishlist() {
           </article>
         ))}
       </div>
-    </>
+    </div>
   )
 }

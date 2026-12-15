@@ -12,7 +12,7 @@ export default function Guide({ showAd }: Props) {
   const guide = GUIDES[material]
 
   return (
-    <>
+    <div className="guide-grid">
       <section className="card">
         <h2>📖 소재별 관리 가이드</h2>
         <div className="chips">
@@ -60,6 +60,6 @@ export default function Guide({ showAd }: Props) {
         </section>
       )}
       <Birthstone />
-    </>
+    </div>
   )
 }

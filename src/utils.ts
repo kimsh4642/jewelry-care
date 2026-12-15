@@ -1,4 +1,4 @@
-import { CLEANING_DAYS, type Jewelry, type PlanId, type Wish } from './data'
+import { CLEANING_DAYS, SEED_REVIEWS, type Jewelry, type PlanId, type Review, type Wish } from './data'
 
 const JEWELRY_KEY = 'jewelryBox'
 const REGION_KEY = 'selectedRegion'
@@ -13,8 +13,14 @@ export function loadJewelry(): Jewelry[] {
   }
 }
 
-export function saveJewelry(list: Jewelry[]) {
-  localStorage.setItem(JEWELRY_KEY, JSON.stringify(list))
+// 사진 때문에 저장 공간이 부족하면 false를 돌려줘요
+export function saveJewelry(list: Jewelry[]): boolean {
+  try {
+    localStorage.setItem(JEWELRY_KEY, JSON.stringify(list))
+    return true
+  } catch {
+    return false
+  }
 }
 
 export function loadRegion(): string {
@@ -87,7 +93,7 @@ export function savePlan(plan: PlanId) {
 }
 
 // 사진을 가로 최대 600px JPEG로 줄여서 data URL로 바꾸기
-export function compressImage(file: File): Promise<string> {
+export function compressImage(file: File, maxWidth = 600): Promise<string> {
   return new Promise((resolve, reject) => {
     const reader = new FileReader()
     reader.onerror = reject
@@ -95,7 +101,7 @@ export function compressImage(file: File): Promise<string> {
       const img = new Image()
       img.onerror = reject
       img.onload = () => {
-        const scale = Math.min(1, 600 / img.width)
+        const scale = Math.min(1, maxWidth / img.width)
         const canvas = document.createElement('canvas')
         canvas.width = Math.round(img.width * scale)
         canvas.height = Math.round(img.height * scale)
@@ -106,4 +112,22 @@ export function compressImage(file: File): Promise<string> {
     }
     reader.readAsDataURL(file)
   })
+}
+
+// ---------- 리뷰 저장 ----------
+const REVIEW_KEY = 'reviews'
+
+// 가족 인터뷰 리뷰 + 사용자가 남긴 리뷰
+export function loadReviews(): Review[] {
+  try {
+    const saved = localStorage.getItem(REVIEW_KEY)
+    const mine: Review[] = saved ? JSON.parse(saved) : []
+    return [...mine, ...SEED_REVIEWS]
+  } catch {
+    return SEED_REVIEWS
+  }
+}
+
+export function saveMyReviews(list: Review[]) {
+  localStorage.setItem(REVIEW_KEY, JSON.stringify(list.filter((r) => !r.seed)))
 }

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { MATERIALS, type Jewelry } from '../data'
 import { needsCleaning, nextCleaningDate } from '../utils'
+import { openPdf } from '../files'
 
 type Props = {
   list: Jewelry[]
@@ -59,6 +60,11 @@ export default function JewelryList({ list, slots, onAdd, onEdit, onDelete }: Pr
       <div className="grid">
         {shown.map((item) => (
           <article key={item.id} className="jewel-card">
+            {item.photo ? (
+              <img className="jewel-photo" src={item.photo} alt={item.name} />
+            ) : (
+              <div className="jewel-photo no-photo">💎</div>
+            )}
             <div className="jewel-top">
               <span className="tag">{item.type}</span>
               <span className="tag light">{item.material}</span>
@@ -68,6 +74,11 @@ export default function JewelryList({ list, slots, onAdd, onEdit, onDelete }: Pr
             <p className={needsCleaning(item) ? 'due warn' : 'due'}>
               다음 세척일 {nextCleaningDate(item)}
             </p>
+            {item.pdfName && (
+              <button className="pdf-btn" onClick={() => openPdf(item.id)} title={item.pdfName}>
+                📄 감정서 보기
+              </button>
+            )}
             <div className="buttons">
               <button className="small" onClick={() => onEdit(item)}>
                 수정

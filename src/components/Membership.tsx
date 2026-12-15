@@ -26,8 +26,8 @@ export default function Membership({ plan, count, onChange }: Props) {
   }
 
   return (
-    <>
-      <section className="card">
+    <div className="member-grid">
+      <section className="card span-all">
         <h2>👑 내 멤버십</h2>
         <div className="plan-now">
           <strong>{current.name}</strong>
@@ -62,9 +62,9 @@ export default function Membership({ plan, count, onChange }: Props) {
         </section>
       ))}
 
-      <p className="source center">
+      <p className="source center span-all">
         발표용 시연 화면이에요. 실제 결제는 이루어지지 않으며, 해지해도 데이터는 지워지지 않아요.
       </p>
-    </>
+    </div>
   )
 }

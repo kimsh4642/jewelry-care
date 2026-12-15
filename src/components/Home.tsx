@@ -15,9 +15,9 @@ export default function Home({ list, onClean, onAdd }: Props) {
   const dirty = list.filter(needsCleaning)
 
   return (
-    <>
+    <div className="home-grid">
       {/* FR-09 세척할 때 된 주얼리 */}
-      <section className="card">
+      <section className="card span-2">
         <h2>🧼 세척할 때 된 주얼리</h2>
         {list.length === 0 ? (
           <div className="empty">
@@ -51,6 +51,6 @@ export default function Home({ list, onClean, onAdd }: Props) {
       <Weather />
       <Holiday />
       <Exchange />
-    </>
+    </div>
   )
 }
