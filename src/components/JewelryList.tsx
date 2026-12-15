@@ -9,10 +9,11 @@ type Props = {
   onAdd: () => void
   onEdit: (item: Jewelry) => void
   onDelete: (id: string) => void
+  onSamples: () => void // 예시 5개 추가
 }
 
 // SCR-02 내 주얼리 (FR-04 ~ FR-08)
-export default function JewelryList({ list, slots, onAdd, onEdit, onDelete }: Props) {
+export default function JewelryList({ list, slots, onAdd, onEdit, onDelete, onSamples }: Props) {
   const [filter, setFilter] = useState('전체')
 
   // FR-07 소재별 필터
@@ -30,9 +31,12 @@ export default function JewelryList({ list, slots, onAdd, onEdit, onDelete }: Pr
     return (
       <section className="card empty">
         <p>아직 등록된 주얼리가 없어요</p>
-        <button className="primary" onClick={onAdd}>
-          주얼리 등록하기
-        </button>
+        <div className="buttons center-buttons">
+          <button onClick={onSamples}>✨ 예시 5개 넣기</button>
+          <button className="primary" onClick={onAdd}>
+            주얼리 등록하기
+          </button>
+        </div>
       </section>
     )
   }
@@ -46,6 +50,7 @@ export default function JewelryList({ list, slots, onAdd, onEdit, onDelete }: Pr
             <option key={m}>{m}</option>
           ))}
         </select>
+        <button onClick={onSamples}>✨ 예시 5개 넣기</button>
         <span className="slots">
           {list.length} / {slots}칸
         </span>

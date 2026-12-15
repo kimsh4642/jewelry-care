@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { PLANS, type Jewelry, type PlanId } from './data'
-import { loadJewelry, loadPlan, saveJewelry, savePlan, today } from './utils'
+import { loadJewelry, loadPlan, sampleJewelry, saveJewelry, savePlan, today } from './utils'
 import { deletePdf } from './files'
 import Home from './components/Home'
 import JewelryList from './components/JewelryList'
@@ -81,6 +81,16 @@ export default function App() {
     deletePdf(id).catch(() => {}) // 첨부한 PDF도 함께 지우기
   }
 
+  // 시연용 예시 5개 추가 (보관함 칸 수까지만)
+  function handleSamples() {
+    const room = slots - list.length
+    if (room <= 0) {
+      window.alert(`보관함 ${slots}칸이 모두 찼어요.`)
+      return
+    }
+    update([...list, ...sampleJewelry().slice(0, room)])
+  }
+
   function handleClean(id: string) {
     update(list.map((j) => (j.id === id ? { ...j, lastCleaned: today() } : j)))
   }
@@ -131,6 +141,7 @@ export default function App() {
             onAdd={() => openForm(null)}
             onEdit={(item) => openForm(item)}
             onDelete={handleDelete}
+            onSamples={handleSamples}
           />
         )}
         {page === 'form' && (

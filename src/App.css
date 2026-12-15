@@ -1078,3 +1078,10 @@ tr.me td {
     transform: rotate(90deg);
   }
 }
+
+.center-buttons {
+  justify-content: center;
+}
+.wish-card .tag {
+  align-self: flex-start;
+}

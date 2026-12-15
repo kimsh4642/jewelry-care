@@ -1,13 +1,14 @@
-import { CLEANING_DAYS, SEED_REVIEWS, type Jewelry, type PlanId, type Review, type Wish } from './data'
+import { CLEANING_DAYS, SAMPLE_JEWELRY, SAMPLE_WISHES, SEED_REVIEWS, type Jewelry, type PlanId, type Review, type Wish } from './data'
 
 const JEWELRY_KEY = 'jewelryBox'
 const REGION_KEY = 'selectedRegion'
 
 // ---------- localStorage ----------
+// 처음 방문하면 예시 5개를 보여줘요
 export function loadJewelry(): Jewelry[] {
   try {
     const saved = localStorage.getItem(JEWELRY_KEY)
-    return saved ? JSON.parse(saved) : []
+    return saved ? JSON.parse(saved) : sampleJewelry()
   } catch {
     return []
   }
@@ -68,7 +69,7 @@ const PLAN_KEY = 'plan'
 export function loadWishes(): Wish[] {
   try {
     const saved = localStorage.getItem(WISH_KEY)
-    return saved ? JSON.parse(saved) : []
+    return saved ? JSON.parse(saved) : sampleWishes()
   } catch {
     return []
   }
@@ -130,4 +131,29 @@ export function loadReviews(): Review[] {
 
 export function saveMyReviews(list: Review[]) {
   localStorage.setItem(REVIEW_KEY, JSON.stringify(list.filter((r) => !r.seed)))
+}
+
+// ---------- 시연용 예시 만들기 ----------
+export function sampleJewelry(): Jewelry[] {
+  const base = Date.now()
+  return SAMPLE_JEWELRY.map((s, i) => ({
+    id: `sample-${base}-${i}`,
+    name: s.name,
+    type: s.type,
+    material: s.material,
+    purchaseDate: '',
+    lastCleaned: addDays(today(), -s.daysAgo),
+  }))
+}
+
+export function sampleWishes(): Wish[] {
+  const base = Date.now()
+  return SAMPLE_WISHES.map((s, i) => ({
+    id: `sample-${base}-${i}`,
+    name: s.name,
+    brand: s.brand,
+    price: '',
+    photo: '',
+    memo: s.memo,
+  }))
 }

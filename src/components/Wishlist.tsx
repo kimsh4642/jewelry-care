@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import type { Wish } from '../data'
-import { compressImage, loadWishes, saveWishes } from '../utils'
+import { compressImage, loadWishes, sampleWishes, saveWishes } from '../utils'
 
 // 위시리스트 — 사고 싶은 주얼리를 사진과 함께 모아두기 (무료 · 무제한)
 export default function Wishlist() {
@@ -72,9 +72,14 @@ export default function Wishlist() {
         <div className="title-row">
           <h2>🤍 위시리스트</h2>
           {!open && (
-            <button className="primary small" onClick={() => setOpen(true)}>
-              + 담기
-            </button>
+            <div className="buttons">
+              <button className="small" onClick={() => update([...sampleWishes(), ...list])}>
+                ✨ 예시 5개 넣기
+              </button>
+              <button className="primary small" onClick={() => setOpen(true)}>
+                + 담기
+              </button>
+            </div>
           )}
         </div>
         <p className="muted">
@@ -82,7 +87,7 @@ export default function Wishlist() {
         </p>
         {list.length > 0 && (
           <p className="wish-total">
-            {list.length}개 · 합계 {total.toLocaleString('ko-KR')}원
+            {list.length}개{total > 0 && ` · 합계 ${total.toLocaleString('ko-KR')}원`}
           </p>
         )}
 

@@ -172,3 +172,21 @@ export const SEED_REVIEWS: Review[] = [
     seed: true,
   },
 ]
+
+// ---------- 시연용 예시 데이터 ----------
+// 마지막 세척일은 오늘 기준 며칠 전 (일부는 세척할 때가 지나 홈에 보여요)
+export const SAMPLE_JEWELRY: { name: string; type: string; material: string; daysAgo: number }[] = [
+  { name: '은 반지', type: '반지', material: '은', daysAgo: 20 },
+  { name: '담수 진주 귀걸이', type: '귀걸이', material: '진주', daysAgo: 6 },
+  { name: '도금 레이어드 목걸이', type: '목걸이', material: '도금', daysAgo: 16 },
+  { name: '14K 체인 팔찌', type: '팔찌', material: '금', daysAgo: 10 },
+  { name: '스테인리스 링', type: '반지', material: '스테인리스', daysAgo: 3 },
+]
+
+export const SAMPLE_WISHES: { name: string; brand: string; memo: string }[] = [
+  { name: '러브 브레이슬릿', brand: '까르띠에', memo: '졸업 선물 후보' },
+  { name: '빈티지 알함브라 목걸이', brand: '반클리프 아펠', memo: '매장에서 착용해 봄' },
+  { name: 'T 스마일 목걸이', brand: '티파니', memo: '데일리용으로 갖고 싶음' },
+  { name: '세르펜티 반지', brand: '불가리', memo: '기념일 선물로' },
+  { name: '진주 드롭 귀걸이', brand: '', memo: '엄마 생일 선물 후보' },
+]
